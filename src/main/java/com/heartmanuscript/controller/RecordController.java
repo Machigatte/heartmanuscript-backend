@@ -21,20 +21,20 @@ public class RecordController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Record> updateRecord(
-            @PathVariable String id, 
+            @PathVariable long id, 
             @RequestBody Record record) {
         record.setId(id);
         return ResponseEntity.ok(recordService.updateRecord(record));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteRecord(@PathVariable String id) {
+    public ResponseEntity<Void> deleteRecord(@PathVariable long id) {
         recordService.deleteRecord(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Record> getRecordById(@PathVariable String id) {
+    public ResponseEntity<Record> getRecordById(@PathVariable long id) {
         return ResponseEntity.ok(recordService.getRecordById(id));
     }
 

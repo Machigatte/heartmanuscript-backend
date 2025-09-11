@@ -2,20 +2,22 @@ package com.heartmanuscript.service;
 
 import com.heartmanuscript.model.Record;
 import com.heartmanuscript.repository.RecordRepository;
+
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class RecordServiceImpl implements RecordService {
     private final RecordRepository recordRepository;
 
     @Override
     public Record createRecord(Record record) {
-        record.setCreatedAt(LocalDateTime.now());
+        // record.setCreatedAt(LocalDateTime.now());
         return recordRepository.save(record);
     }
 
@@ -35,12 +37,12 @@ public class RecordServiceImpl implements RecordService {
     }
 
     @Override
-    public void deleteRecord(String id) {
+    public void deleteRecord(long id) {
         recordRepository.deleteById(id);
     }
 
     @Override
-    public Record getRecordById(String id) {
+    public Record getRecordById(long id) {
         return recordRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Record not found"));
     }

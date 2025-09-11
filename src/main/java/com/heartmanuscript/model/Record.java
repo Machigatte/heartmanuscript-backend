@@ -3,6 +3,7 @@ package com.heartmanuscript.model;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -11,11 +12,17 @@ import java.time.LocalDateTime;
 @Table(name = "records")
 public class Record {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private String id;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
 
     @Column(nullable = false)
     private String title;
+
+    @Column(nullable = false)
+    private String timestamp; // 时间
+
+    @Column(nullable = false)
+    private String type; // 信息属性（周报/科研日记）
 
     @Column(columnDefinition = "TEXT")
     private String head;
@@ -29,14 +36,9 @@ public class Record {
     @Column(columnDefinition = "TEXT", name = "analysis")
     private String analyse;
 
-    @Column(nullable = false)
-    private String type; // 周报/科研日记等
-
     @CreationTimestamp
-    @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    // 向量嵌入字段 (后续AI功能使用)
-    @Column(columnDefinition = "TEXT")
-    private String embedding; // 暂时用String存储，后续AI功能实现后再优化
+    @UpdateTimestamp
+    private LocalDateTime updatedAt;
 }

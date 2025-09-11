@@ -6,8 +6,8 @@ import java.util.List;
 public interface RecordService {
     Record createRecord(Record record);
     Record updateRecord(Record record);
-    void deleteRecord(String id);
-    Record getRecordById(String id);
+    void deleteRecord(long id);
+    Record getRecordById(long id);
     List<Record> getAllRecords();
     List<Record> getRecordsByType(String type);
 }
