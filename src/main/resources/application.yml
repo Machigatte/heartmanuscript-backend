@@ -4,20 +4,20 @@ spring:
       api-key: ${OPENAI_API_KEY:your-api-key-here} # 设置默认值避免启动失败
   autoconfigure:
     exclude: org.springframework.cloud.function.context.config.ContextFunctionCatalogAutoConfiguration
+  #datasource:
+  #  url: jdbc:postgresql://localhost:5432/heartmanuscript
+  #  username: postgres
+  #  password: pmdy8PRHFHkJo9
+  #  driver-class-name: org.postgresql.Driver
   datasource:
-    url: jdbc:postgresql://localhost:5432/heartmanuscript
-    username: postgres
-    password: pmdy8PRHFHkJo9
-    driver-class-name: org.postgresql.Driver
-  # datasource:
-  #   url: jdbc:h2:mem:testdb
-  #   username: sa
-  #   password: 
-  #   driver-class-name: org.h2.Driver
-  # h2:
-  #   console:
-  #     enabled: true
-  #     path: /h2-console
+     url: jdbc:h2:mem:testdb
+     username: sa
+     password: 
+     driver-class-name: org.h2.Driver
+  h2:
+     console:
+       enabled: true
+       path: /h2-console
   jpa:
     hibernate:
       ddl-auto: update

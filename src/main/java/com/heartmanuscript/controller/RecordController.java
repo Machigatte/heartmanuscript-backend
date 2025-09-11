@@ -1,5 +1,6 @@
 package com.heartmanuscript.controller;
 
+import com.heartmanuscript.dto.RecordDTO;
 import com.heartmanuscript.model.Record;
 import com.heartmanuscript.service.RecordService;
 import lombok.RequiredArgsConstructor;
@@ -15,16 +16,16 @@ public class RecordController {
     private final RecordService recordService;
 
     @PostMapping
-    public ResponseEntity<Record> createRecord(@RequestBody Record record) {
-        return ResponseEntity.ok(recordService.createRecord(record));
+    public ResponseEntity<RecordDTO> createRecord(@RequestBody RecordDTO recordDTO) {
+        return ResponseEntity.ok(recordService.createRecord(recordDTO));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Record> updateRecord(
+    public ResponseEntity<RecordDTO> updateRecord(
             @PathVariable long id, 
-            @RequestBody Record record) {
-        record.setId(id);
-        return ResponseEntity.ok(recordService.updateRecord(record));
+            @RequestBody RecordDTO recordDTO) {
+        recordDTO.setId(id);
+        return ResponseEntity.ok(recordService.updateRecord(recordDTO));
     }
 
     @DeleteMapping("/{id}")
@@ -34,17 +35,17 @@ public class RecordController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Record> getRecordById(@PathVariable long id) {
+    public ResponseEntity<RecordDTO> getRecordById(@PathVariable long id) {
         return ResponseEntity.ok(recordService.getRecordById(id));
     }
 
     @GetMapping
-    public ResponseEntity<List<Record>> getAllRecords() {
+    public ResponseEntity<List<RecordDTO>> getAllRecords() {
         return ResponseEntity.ok(recordService.getAllRecords());
     }
 
     @GetMapping("/type/{type}")
-    public ResponseEntity<List<Record>> getRecordsByType(@PathVariable String type) {
+    public ResponseEntity<List<RecordDTO>> getRecordsByType(@PathVariable String type) {
         return ResponseEntity.ok(recordService.getRecordsByType(type));
     }
 }

@@ -41,4 +41,14 @@ public class Record {
 
     @UpdateTimestamp
     private LocalDateTime updatedAt;
+
+    public void updateFrom(Record other) {
+        this.title = other.title;
+        this.timestamp = other.timestamp;
+        this.type = other.type;
+        this.head = other.head;
+        this.body = other.body;
+        this.tail = other.tail;
+        this.analyse = other.analyse;
+    }
 }

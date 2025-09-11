@@ -1,13 +1,13 @@
 package com.heartmanuscript.service;
 
-import com.heartmanuscript.model.Record;
+import com.heartmanuscript.dto.RecordDTO;
 import java.util.List;
 
 public interface RecordService {
-    Record createRecord(Record record);
-    Record updateRecord(Record record);
+    RecordDTO createRecord(RecordDTO recordDTO);
+    RecordDTO updateRecord(RecordDTO recordDTO);
     void deleteRecord(long id);
-    Record getRecordById(long id);
-    List<Record> getAllRecords();
-    List<Record> getRecordsByType(String type);
+    RecordDTO getRecordById(long id);
+    List<RecordDTO> getAllRecords();
+    List<RecordDTO> getRecordsByType(String type);
 }

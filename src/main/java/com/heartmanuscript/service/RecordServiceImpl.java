@@ -1,5 +1,7 @@
 package com.heartmanuscript.service;
 
+import com.heartmanuscript.dto.RecordDTO;
+import com.heartmanuscript.mapper.RecordMapper;
 import com.heartmanuscript.model.Record;
 import com.heartmanuscript.repository.RecordRepository;
 
@@ -14,26 +16,24 @@ import java.util.List;
 @Transactional
 public class RecordServiceImpl implements RecordService {
     private final RecordRepository recordRepository;
+    private final RecordMapper recordMapper;
 
     @Override
-    public Record createRecord(Record record) {
-        // record.setCreatedAt(LocalDateTime.now());
-        return recordRepository.save(record);
+    public RecordDTO createRecord(RecordDTO recordDTO) {
+        Record record = recordMapper.toEntity(recordDTO);
+        Record savedRecord = recordRepository.save(record);
+        return recordMapper.toDto(savedRecord);
     }
 
     @Override
-    public Record updateRecord(Record record) {
-        Record existing = recordRepository.findById(record.getId())
+    public RecordDTO updateRecord(RecordDTO recordDTO) {
+        Record existing = recordRepository.findById(recordDTO.getId())
             .orElseThrow(() -> new RuntimeException("Record not found"));
         
-        existing.setTitle(record.getTitle());
-        existing.setHead(record.getHead());
-        existing.setBody(record.getBody());
-        existing.setTail(record.getTail());
-        existing.setAnalyse(record.getAnalyse());
-        existing.setType(record.getType());
+        Record updatedRecord = recordMapper.toEntity(recordDTO);
+        existing.updateFrom(updatedRecord);
         
-        return recordRepository.save(existing);
+        return recordMapper.toDto(recordRepository.save(existing));
     }
 
     @Override
@@ -42,18 +42,26 @@ public class RecordServiceImpl implements RecordService {
     }
 
     @Override
-    public Record getRecordById(long id) {
-        return recordRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Record not found"));
+    public RecordDTO getRecordById(long id) {
+        return recordMapper.toDto(
+            recordRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Record not found"))
+        );
     }
 
     @Override
-    public List<Record> getAllRecords() {
-        return recordRepository.findAllByOrderByCreatedAtDesc();
+    public List<RecordDTO> getAllRecords() {
+        return recordRepository.findAllByOrderByCreatedAtDesc()
+            .stream()
+            .map(recordMapper::toDto)
+            .toList();
     }
 
     @Override
-    public List<Record> getRecordsByType(String type) {
-        return recordRepository.findByType(type);
+    public List<RecordDTO> getRecordsByType(String type) {
+        return recordRepository.findByType(type)
+            .stream()
+            .map(recordMapper::toDto)
+            .toList();
     }
 }
